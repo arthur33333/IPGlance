@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>What Is My IP Address? — Instant IP Lookup, Geolocation & Network Info</title>
+  <title>What Is My IP Address? — Instant IP Lookup, Geolocation &amp; Network Info</title>
   <meta name="description" content="Find your public IP address instantly. View your IPv4, IPv6, ISP, city, country, and approximate location on an interactive map. Free IP lookup tool with detailed network information." />
   <meta name="keywords" content="what is my ip address, my ip, ip lookup, ip address checker, ipv4, ipv6, geolocation, isp lookup, public ip" />
-  <link rel="canonical" href="https://YOUR-DOMAIN.com/" />
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2328287169001826"
+  <link rel="canonical" href="https://ipglance.netlify.app/" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2328287169001826"
      crossorigin="anonymous"></script>
+
   <!-- Open Graph -->
-  <meta property="og:title" content="What Is My IP Address? — Instant IP Lookup & Geolocation" />
+  <meta property="og:title" content="What Is My IP Address? — Instant IP Lookup &amp; Geolocation" />
   <meta property="og:description" content="Instantly discover your public IP address, ISP, location, and network details. Free tool with interactive map." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://YOUR-DOMAIN.com/" />
+  <meta property="og:url" content="https://ipglance.netlify.app/" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -117,21 +118,6 @@
     .badge-info { background: rgba(6,182,212,0.15); color: var(--accent); border: 1px solid rgba(6,182,212,0.3); }
     .badge-warning { background: rgba(245,158,11,0.15); color: var(--warning); border: 1px solid rgba(245,158,11,0.3); }
     .badge-error { background: rgba(239,68,68,0.15); color: var(--error); border: 1px solid rgba(239,68,68,0.3); }
-
-    /* ===========================
-       ADSENSE PLACEHOLDERS
-    =========================== */
-    .adsense-placeholder {
-      width: 100%; min-height: 90px; border: 2px dashed rgba(100,116,139,0.4);
-      border-radius: var(--radius-md); background: rgba(15,32,64,0.5);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 4px; padding: 16px; text-align: center; color: var(--gray-500);
-    }
-    .adsense-placeholder .ad-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-600); }
-    .adsense-placeholder .ad-title { font-size: 0.8rem; color: var(--gray-500); }
-    .adsense-placeholder-inline {
-      width: 100%; min-height: 250px;
-    }
 
     /* ===========================
        HEADER / NAVBAR
@@ -262,11 +248,6 @@
     .hero-stat-label { font-size: 0.75rem; color: var(--gray-400); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
 
     /* ===========================
-       ADSENSE TOP BANNER
-    =========================== */
-    .ad-banner-wrap { background: var(--navy-900); padding: 12px 20px; border-bottom: 1px solid rgba(255,255,255,0.06); }
-
-    /* ===========================
        SECTION BASE
     =========================== */
     section { padding: 60px 0; }
@@ -367,7 +348,6 @@
       background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: 6px;
       color: transparent !important; pointer-events: none;
     }
-    .skeleton-text { height: 18px; border-radius: 4px; display: inline-block; }
 
     /* Info Grid */
     .info-grid {
@@ -689,7 +669,7 @@
       {
         "@type": "WebApplication",
         "name": "What Is My IP Address",
-        "url": "https://YOUR-DOMAIN.com/",
+        "url": "https://ipglance.netlify.app/",
         "description": "A free online tool to instantly detect your public IPv4 and IPv6 address, ISP, city, country, timezone, and approximate location on an interactive map.",
         "applicationCategory": "UtilityApplication",
         "operatingSystem": "Any",
@@ -748,10 +728,6 @@
     ]
   }
   </script>
-  <!-- Google AdSense: replace ca-pub-XXXXXXXXXXXXXXXX with your publisher ID -->
-  <script async
-    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
-    crossorigin="anonymous"></script>
 </head>
 <body>
 
@@ -797,24 +773,6 @@
     <a href="#" onclick="openModal('modal-contact'); closeMobileNav(); return false;"><i class="fa-solid fa-envelope fa-fw"></i> Contact</a>
   </nav>
 </header>
-
-<!-- ===========================
-     GOOGLE ADSENSE — TOP RESPONSIVE AD
-     Replace BOTH placeholder values with details from your AdSense account.
-=========================== -->
-<div class="ad-banner-wrap" aria-label="Advertisement area">
-  <div class="container">
-    <ins class="adsbygoogle"
-         style="display:block; min-height:90px; text-align:center;"
-         data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
-         data-ad-slot="XXXXXXXXXX"
-         data-ad-format="auto"
-         data-full-width-responsive="true"></ins>
-    <script>
-      (adsbygoogle = window.adsbygoogle || []).push({});
-    </script>
-  </div>
-</div>
 
 <!-- ===========================
      HERO SECTION
@@ -963,7 +921,7 @@
         <!-- Privacy Notice -->
         <div class="privacy-notice" role="note">
           <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-          <p><strong>Privacy notice:</strong> To display your IP information, this page makes a request to a third-party IP geolocation API (<code>ip-api.com</code> and <code>api64.ipify.org</code>). These services necessarily receive your IP address as part of the lookup request. No IP address or personal data is stored on our servers. See our <a href="#" onclick="openModal('modal-privacy'); return false;">Privacy Policy</a> for full details.</p>
+          <p><strong>Privacy notice:</strong> To display your IP information, this page makes client-side requests to third-party IP and geolocation APIs (<code>api.ipify.org</code>, <code>ipapi.co</code>, <code>ipwho.is</code>, and <code>api64.ipify.org</code>). These services necessarily receive your IP address as part of the lookup request. No IP address or personal data is stored on our servers. See our <a href="#" onclick="openModal('modal-privacy'); return false;">Privacy Policy</a> for full details.</p>
         </div>
       </div>
     </div>
@@ -1034,25 +992,13 @@
 </section>
 
 <!-- ===========================
-     ADSENSE PLACEHOLDER — IN-ARTICLE
-=========================== -->
-<div style="background:var(--navy-900);padding:40px 0;">
-  <div class="container">
-    <div class="adsense-placeholder adsense-placeholder-inline" role="complementary" aria-label="In-article ad placeholder">
-      <span class="ad-label"><i class="fa-solid fa-rectangle-ad" aria-hidden="true"></i> Advertisement</span>
-      <span class="ad-title">GOOGLE ADSENSE AD UNIT PLACEHOLDER — In-Article / Display (Responsive)<br><small>Replace with your approved AdSense responsive ad unit code after approval.</small></span>
-    </div>
-  </div>
-</div>
-
-<!-- ===========================
      EDUCATIONAL GUIDE
 =========================== -->
 <section id="guide" aria-labelledby="guide-heading">
   <div class="container">
     <div class="section-header">
       <div class="section-label"><i class="fa-solid fa-book-open" aria-hidden="true"></i> IP Address Guide</div>
-      <h2 class="section-title" id="guide-heading">The Complete Guide to IP Addresses, Networking & Online Privacy</h2>
+      <h2 class="section-title" id="guide-heading">The Complete Guide to IP Addresses, Networking &amp; Online Privacy</h2>
       <p class="section-subtitle">Everything you need to know about how IP addresses work, what they reveal, and how to protect your privacy online.</p>
     </div>
 
@@ -1327,7 +1273,7 @@
         <div class="faq-answer" role="region">
           <div class="faq-answer-inner">
             <p>Yes, a VPN hides your real public IP address from websites and online services. When you connect through a VPN, your traffic is routed through the VPN server, so external services see the VPN server's IP address rather than yours.</p>
-            <p>However, the VPN provider itself can see your real IP address and your traffic. This is why it's important to choose a reputable VPN with a verified no-logs policy. Also be aware that some VPN configurations can "leak" your real IP through DNS leaks, WebRTC, or IPv6 — using a VPN with built-in leak protection reduces these risks. A VPN also does not prevent tracking through cookies, logged-in sessions, or browser fingerprinting.</p>
+            <p>However, the VPN provider itself can see your real IP address and your traffic. This is why it's important to choose a reputable VPN provider with a verified no-logs policy. Also be aware that some VPN configurations can "leak" your real IP through DNS leaks, WebRTC, or IPv6 — using a VPN with built-in leak protection reduces these risks. A VPN also does not prevent tracking through cookies, logged-in sessions, or browser fingerprinting.</p>
           </div>
         </div>
       </div>
@@ -1462,22 +1408,23 @@
       <p>The core function of this website requires processing your IP address. When you visit this page, your browser automatically sends your public IP address as part of every HTTP request. Specifically:</p>
       <ul>
         <li>Our web hosting server's access logs may temporarily record your IP address as part of standard server operation.</li>
-        <li>To display your geolocation information, this website makes a client-side API request to third-party IP geolocation services (<strong>ip-api.com</strong> and <strong>api64.ipify.org</strong>). These requests are made directly from your browser, meaning those services necessarily receive your IP address.</li>
+        <li>To display your IP and geolocation information, this website makes client-side API requests to third-party services (<strong>api.ipify.org</strong>, <strong>ipapi.co</strong>, <strong>ipwho.is</strong>, and <strong>api64.ipify.org</strong>). These requests are made directly from your browser, meaning those services necessarily receive your IP address.</li>
         <li>We do not operate our own IP geolocation database or store your IP address in any persistent database controlled by us.</li>
       </ul>
 
       <h3>3. Third-Party API Services</h3>
       <p>This website uses the following third-party services to power the IP lookup functionality:</p>
       <ul>
-        <li><strong>ip-api.com</strong> — Used to retrieve geolocation and ISP information associated with your IP address. Please review their <a href="https://ip-api.com/docs/legal" target="_blank" rel="noopener noreferrer">privacy documentation</a>.</li>
-        <li><strong>api64.ipify.org (ipify.org)</strong> — Used to detect your public IPv6 address. Please review their privacy policy at their website.</li>
+        <li><strong>api.ipify.org &amp; api64.ipify.org (ipify.org)</strong> — Used to detect your public IPv4 and IPv6 addresses. Please review their privacy policy at their website.</li>
+        <li><strong>ipapi.co</strong> — Primary service used to retrieve geolocation and ISP information associated with your IP address.</li>
+        <li><strong>ipwho.is</strong> — Backup geolocation service used if the primary lookup is unavailable.</li>
       </ul>
       <p>These services receive your IP address as part of the lookup request. We do not control how these services process data, and we encourage you to review their respective privacy policies.</p>
 
       <h3>4. Cookies</h3>
-      <p>This website itself does not set any first-party tracking cookies. However, the following third-party services may set cookies:</p>
+      <p>This website itself does not set any first-party tracking cookies. However, third-party services such as Google AdSense may set cookies and similar technologies:</p>
       <ul>
-        <li><strong>Google AdSense (if implemented):</strong> Google may use cookies and similar technologies to serve ads based on your prior visits to this or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and/or other sites on the internet. You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>. Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info</a>.</li>
+        <li><strong>Google AdSense:</strong> Google may use cookies and similar technologies to serve ads based on your prior visits to this or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and/or other sites on the internet. You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>. Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info</a>.</li>
         <li><strong>DART Cookie:</strong> Google, as a third-party vendor, uses cookies to serve ads on our website. Google's use of the DART cookie enables it to serve ads to users based on their visit to our site and other sites on the internet. Users may opt out of the use of the DART cookie by visiting the Google ad and content network Privacy Policy at <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">policies.google.com</a>.</li>
       </ul>
 
@@ -1543,7 +1490,7 @@
       <p>The Website and its content are provided on an "as is" and "as available" basis without any warranties of any kind, either express or implied. To the fullest extent permitted by applicable law, we disclaim all liability for any direct, indirect, incidental, special, or consequential damages arising out of your use of or inability to use the website or its services.</p>
 
       <h3>6. Third-Party Services</h3>
-      <p>This website relies on third-party APIs and services (including ip-api.com and ipify.org) for core functionality. We are not responsible for the availability, accuracy, or conduct of these third-party services. Their use is subject to their own terms of service and privacy policies.</p>
+      <p>This website relies on third-party APIs and services (including ipify.org, ipapi.co, and ipwho.is) for core functionality. We are not responsible for the availability, accuracy, or conduct of these third-party services. Their use is subject to their own terms of service and privacy policies.</p>
 
       <h3>7. Advertising</h3>
       <p>This website may display advertisements served by Google AdSense or other advertising networks. Advertisements are served by third parties and we do not control their content. The display of advertisements does not constitute endorsement of any advertised product or service.</p>
@@ -1639,7 +1586,6 @@ let ipv6Data = null;
    INIT
 =================================================== */
 document.addEventListener('DOMContentLoaded', function () {
-  // Set dynamic dates
   const now = new Date();
   const yearStr = now.getFullYear();
   const dateStr = now.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -1647,20 +1593,16 @@ document.addEventListener('DOMContentLoaded', function () {
   document.getElementById('privacy-date').textContent = dateStr;
   document.getElementById('terms-date').textContent = dateStr;
 
-  // Start IP fetch
   fetchIPData();
 
-  // Progress bar
   window.addEventListener('scroll', updateProgressBar, { passive: true });
 
-  // Header scroll effect
   window.addEventListener('scroll', function () {
     const header = document.getElementById('site-header');
     if (window.scrollY > 20) { header.classList.add('scrolled'); }
     else { header.classList.remove('scrolled'); }
   }, { passive: true });
 
-  // Hamburger toggle
   document.getElementById('hamburger-btn').addEventListener('click', function () {
     const nav = document.getElementById('mobile-nav');
     const btn = document.getElementById('hamburger-btn');
@@ -1670,14 +1612,12 @@ document.addEventListener('DOMContentLoaded', function () {
     btn.setAttribute('aria-expanded', !isOpen);
   });
 
-  // Close modals on overlay click
   document.querySelectorAll('.modal-overlay').forEach(function (overlay) {
     overlay.addEventListener('click', function (e) {
       if (e.target === overlay) { overlay.classList.remove('open'); }
     });
   });
 
-  // Close modals with Escape key
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       document.querySelectorAll('.modal-overlay.open').forEach(function (m) {
@@ -1713,8 +1653,6 @@ async function fetchIPData() {
   updateHeroStatus('Detecting your IP address…', false);
 
   try {
-    // Detect the public IP independently first. This means the IP can still
-    // be shown even when a geolocation provider is temporarily unavailable.
     const ipResponse = await fetchWithTimeout('https://api.ipify.org?format=json', 10000);
     if (!ipResponse.ok) throw new Error('The IP detection service returned HTTP ' + ipResponse.status);
     const ipPayload = await ipResponse.json();
@@ -1732,7 +1670,6 @@ async function fetchIPData() {
       console.warn('Primary geolocation provider unavailable:', e);
     }
 
-    // Backup provider, if ipapi.co is blocked or rate-limited.
     if (!geo) {
       try {
         const backupResponse = await fetchWithTimeout('https://ipwho.is/' + encodeURIComponent(publicIP), 8000);
@@ -1762,7 +1699,6 @@ async function fetchIPData() {
       }
     }
 
-    // Always retain the detected public IP even if location details fail.
     ipData = Object.assign({ ip: publicIP }, geo || {});
     ipData.ip = publicIP;
     populateDashboard(ipData);
@@ -1783,19 +1719,7 @@ async function fetchIPData() {
   }
 }
 
-async function fetchGeoData(ip) {
-  const url = ip
-    ? 'https://ipapi.co/' + encodeURIComponent(ip) + '/json/'
-    : 'https://ipapi.co/json/';
-  const res = await fetchWithTimeout(url, 8000);
-  if (!res.ok) throw new Error('Geolocation API responded with status ' + res.status);
-  const data = await res.json();
-  if (data.error) throw new Error(data.reason || 'Geolocation API error');
-  return data;
-}
-
 async function fetchIPv6() {
-  // api64 may return IPv4 when the network does not support IPv6.
   const res = await fetchWithTimeout('https://api64.ipify.org?format=json', 6000);
   if (!res.ok) return null;
   const data = await res.json();
@@ -1813,49 +1737,43 @@ function fetchWithTimeout(url, ms) {
    POPULATE DASHBOARD
 =================================================== */
 function populateDashboard(d) {
-  // IPv4
   const ipv4 = d.ip || null;
   if (ipv4 && !ipv4.includes(':')) {
-    setText('ipv4-display', ipv4, false);
+    setText('ipv4-display', ipv4);
     setStatus('ipv4-status-badge', 'success', '<i class="fa-solid fa-circle-check" aria-hidden="true"></i> Detected');
     showElement('copy-ipv4-btn');
   } else if (ipv4 && ipv4.includes(':')) {
-    // ipapi returned ipv6 as primary
-    setText('ipv4-display', null, false);
+    setText('ipv4-display', null);
     setIPv6(ipv4);
     setStatus('ipv4-status-badge', 'warning', '<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Not available (IPv6 only?)');
     document.getElementById('ipv4-display').innerHTML = '<span class="ip-na">Not available on this connection. Your ISP may use IPv6-only addressing or CGNAT.</span>';
   } else {
-    setText('ipv4-display', null, false);
+    setText('ipv4-display', null);
     setStatus('ipv4-status-badge', 'warning', '<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Not available');
     document.getElementById('ipv4-display').innerHTML = '<span class="ip-na">IPv4 not detected on this connection.</span>';
   }
 
-  // Info fields
   setText('info-isp', d.org || d.isp || 'Unknown');
   setText('info-city', d.city || 'Unknown');
   setText('info-region', d.region || 'Unknown');
   setText('info-country', d.country_name ? (d.country_name + ' (' + (d.country_code || '') + ')') : 'Unknown');
   setText('info-continent', d.continent_code || 'Unknown');
   setText('info-timezone', d.timezone || 'Unknown');
-  setText('info-lat', d.latitude !== undefined ? d.latitude : 'Unknown');
-  setText('info-lon', d.longitude !== undefined ? d.longitude : 'Unknown');
+  setText('info-lat', d.latitude !== undefined && d.latitude !== null ? d.latitude : 'Unknown');
+  setText('info-lon', d.longitude !== undefined && d.longitude !== null ? d.longitude : 'Unknown');
 
-  // Flags
-  const isProxy = d.in_eu !== undefined ? null : null; // ipapi.co doesn't always return proxy
   setText('info-proxy', typeof d.proxy !== 'undefined' ? (d.proxy ? '⚠ Detected' : 'Not detected') : 'Unknown');
   setText('info-mobile', typeof d.mobile !== 'undefined' ? (d.mobile ? 'Yes (cellular)' : 'No') : 'Unknown');
   setText('info-hosting', typeof d.hosting !== 'undefined' ? (d.hosting ? 'Yes (datacenter)' : 'No') : 'Unknown');
   setText('info-currency', d.currency || 'Unknown');
 
-  // Status badge
   setStatus('status-badge', 'success', '<i class="fa-solid fa-circle-check" aria-hidden="true"></i> Data Retrieved');
   document.getElementById('data-display').style.display = '';
 }
 
 function setIPv6(ip) {
   if (ip) {
-    setText('ipv6-display', ip, false);
+    setText('ipv6-display', ip);
     setStatus('ipv6-status-badge', 'success', '<i class="fa-solid fa-circle-check" aria-hidden="true"></i> Detected');
     showElement('copy-ipv6-btn');
   } else {
@@ -1865,7 +1783,7 @@ function setIPv6(ip) {
   }
 }
 
-function setText(id, value, isSkeleton) {
+function setText(id, value) {
   const el = document.getElementById(id);
   if (!el) return;
   el.classList.remove('skeleton', 'sk');
@@ -1888,12 +1806,10 @@ function showElement(id) {
    LOADING / ERROR STATES
 =================================================== */
 function showLoadingState() {
-  // Skeletons for ip values
   ['ipv4-display', 'ipv6-display'].forEach(function (id) {
     const el = document.getElementById(id);
     if (el) { el.className = 'ip-value skeleton'; el.textContent = 'Loading…'; }
   });
-  // Skeletons for info items
   ['info-isp','info-city','info-region','info-country','info-continent',
    'info-timezone','info-lat','info-lon','info-proxy','info-mobile','info-hosting','info-currency'].forEach(function (id) {
     const el = document.getElementById(id);
@@ -1940,7 +1856,7 @@ function initOrUpdateMap(lat, lon) {
   const mapEl = document.getElementById('leaflet-map');
   const fallbackEl = document.getElementById('map-fallback');
 
-  if (!lat || !lon || isNaN(parseFloat(lat)) || isNaN(parseFloat(lon))) {
+  if (lat === undefined || lat === null || lon === undefined || lon === null || isNaN(parseFloat(lat)) || isNaN(parseFloat(lon))) {
     if (mapEl) mapEl.style.display = 'none';
     if (fallbackEl) fallbackEl.style.display = 'flex';
     return;
@@ -1952,7 +1868,6 @@ function initOrUpdateMap(lat, lon) {
   if (mapEl) mapEl.style.display = '';
   if (fallbackEl) fallbackEl.style.display = 'none';
 
-  // Wait for Leaflet to load
   function tryInit() {
     if (typeof L === 'undefined') {
       setTimeout(tryInit, 200);
@@ -1977,7 +1892,6 @@ function initOrUpdateMap(lat, lon) {
     if (mapMarker) {
       mapMarker.setLatLng([lat, lon]);
     } else {
-      // Custom marker icon
       const markerIcon = L.divIcon({
         className: '',
         html: '<div style="width:40px;height:40px;background:linear-gradient(135deg,#1e6ab4,#06b6d4);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:18px;box-shadow:0 0 0 6px rgba(6,182,212,0.25),0 4px 12px rgba(0,0,0,0.4);"><i class=\'fa-solid fa-location-dot\'></i></div>',
@@ -2047,12 +1961,10 @@ function showCopied(btn) {
 function toggleFaq(btn) {
   const item = btn.closest('.faq-item');
   const isOpen = item.classList.contains('open');
-  // Close all
   document.querySelectorAll('.faq-item.open').forEach(function (i) {
     i.classList.remove('open');
     i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
   });
-  // Open clicked if it was closed
   if (!isOpen) {
     item.classList.add('open');
     btn.setAttribute('aria-expanded', 'true');
@@ -2067,7 +1979,6 @@ function openModal(id) {
   if (!modal) return;
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
-  // Focus close button
   const closeBtn = modal.querySelector('.modal-close');
   if (closeBtn) { setTimeout(function () { closeBtn.focus(); }, 50); }
 }
@@ -2076,7 +1987,6 @@ function closeModal(id) {
   const modal = document.getElementById(id);
   if (!modal) return;
   modal.classList.remove('open');
-  // Restore scroll only if no other modals open
   const anyOpen = document.querySelector('.modal-overlay.open');
   if (!anyOpen) document.body.style.overflow = '';
 }
