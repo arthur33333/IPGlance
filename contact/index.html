@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact IPGlance | Questions, Bugs & Feedback</title>
+  <title>Contact IPGlance | Questions, Bugs &amp; Feedback</title>
   <meta name="description" content="Contact the IPGlance team: questions, bug reports, privacy requests or corrections to our IP address guide." />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#020817" />
@@ -12,7 +12,7 @@
   <meta property="og:site_name" content="IPGlance" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ipglance.netlify.app/contact/" />
-  <meta property="og:title" content="Contact IPGlance | Questions, Bugs & Feedback" />
+  <meta property="og:title" content="Contact IPGlance | Questions, Bugs &amp; Feedback" />
   <meta property="og:description" content="Contact the IPGlance team: questions, bug reports, privacy requests or corrections to our IP address guide." />
   <meta property="og:image" content="https://ipglance.netlify.app/og-image.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,81 +23,104 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "IPGlance", "item": "https://ipglance.netlify.app/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://ipglance.netlify.app/contact/"}]}</script>
 </head>
 <body>
-<div class="progress-bar" id="progress-bar" role="progressbar" aria-label="Page scroll progress"></div>
-
-<header id="site-header" role="banner">
-  <div class="header-inner">
-    <a href="/" class="logo" aria-label="IPGlance — Home">
-      <div class="logo-icon" aria-hidden="true"><i class="fa-solid fa-network-wired"></i></div>
-      <div><div class="logo-text">IP<span>Glance</span></div><div class="logo-sub">IP Address Lookup</div></div>
-    </a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="/#tool">Tool</a>
-      <a href="/#map-section">Map</a>
+  <div class="progress-bar" id="progress-bar" role="progressbar" aria-label="Page scroll progress"></div>
+  <header id="site-header" role="banner">
+    <div class="header-inner">
+      <a href="/" class="logo" aria-label="IPGlance — Home">
+        <div class="logo-icon" aria-hidden="true">
+          <i class="fa-solid fa-network-wired"></i>
+        </div>
+        <div>
+          <div class="logo-text">IP<span>Glance</span></div>
+          <div class="logo-sub">IP Address Lookup</div>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/#tool">Tool</a>
+        <a href="/#map-section">Map</a>
+        <a href="/#guide">IP Guide</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/#tools">Network Tools</a>
+        <a href="/contact/" class="nav-btn">Contact</a>
+      </nav>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+      <a href="/#tool">IP Tool</a>
+      <a href="/#map-section">Interactive Map</a>
+      <a href="/#tools">Network Tools</a>
       <a href="/#guide">IP Guide</a>
       <a href="/#faq">FAQ</a>
-      <a href="/#tools">Network Tools</a>
-      <a href="/contact/" class="nav-btn">Contact</a>
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Service</a>
+      <a href="/contact/">Contact</a>
     </nav>
-    <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span><span></span></button>
-  </div>
-  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-    <a href="/#tool">IP Tool</a><a href="/#map-section">Interactive Map</a><a href="/#tools">Network Tools</a>
-    <a href="/#guide">IP Guide</a><a href="/#faq">FAQ</a>
-    <a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/contact/">Contact</a>
-  </nav>
-</header>
-
-<main id="main">
-  <div class="page-hero">
+  </header>
+  <main id="main">
+    <div class="page-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="/">IPGlance</a>
+          <span>/</span>
+          Contact
+        </nav>
+        <h1>Contact</h1>
+        <p>Questions, bug reports or privacy requests — we read every message.</p>
+      </div>
+    </div>
+    <section class="legal">
+      <div class="container">
+        <div class="contact-card">
+          <p style="color: var(--gray-300); margin-bottom: 12px;">Have a question, found a bug or want to report an error in the guide? Fill in the form: your email app will open with a pre-filled message.</p>
+          <p class="contact-direct-email" style="color: var(--gray-300); margin-bottom: 20px;">Direct email: <a href="mailto:otilmarine@gmail.com" style="color: inherit; text-decoration: underline;">otilmarine@gmail.com</a></p>
+          <form class="contact-form" id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="contact-name">Your name <span aria-hidden="true">*</span></label>
+              <input type="text" id="contact-name" name="name" placeholder="John Smith" required autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="contact-email">Your email address <span aria-hidden="true">*</span></label>
+              <input type="email" id="contact-email" name="email" placeholder="john@example.com" required autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label for="contact-subject">Subject <span aria-hidden="true">*</span></label>
+              <select id="contact-subject" name="subject" required>
+                <option value="General Inquiry">General Inquiry</option>
+                <option value="Report a Bug">Report a Bug</option>
+                <option value="Privacy Concern">Privacy Concern</option>
+                <option value="Content Correction">Content Correction</option>
+                <option value="Advertising Inquiry">Advertising Inquiry</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="contact-message">Message <span aria-hidden="true">*</span></label>
+              <textarea id="contact-message" name="message" placeholder="Describe your question or issue…" required></textarea>
+            </div>
+            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+            <button type="submit" class="btn-primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer" role="contentinfo">
     <div class="container">
-      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">IPGlance</a><span>/</span>Contact</nav>
-      <h1>Contact</h1>
-      <p>Questions, bug reports or privacy requests — we read every message.</p>
+      <div class="footer-bottom">
+        <p>© 2026 IPGlance. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="/privacy/">Privacy Policy</a>
+          <a href="/terms/">Terms of Service</a>
+          <a href="/contact/">Contact</a>
+        </div>
+      </div>
     </div>
-  </div>
-  <section class="legal"><div class="container">
-    <div class="contact-card">
-      <p style="color:var(--gray-300);margin-bottom:20px;">Have a question, found a bug or want to report an error in the guide? Fill in the form: your email app will open with a pre-filled message.</p>
-      <form class="contact-form" id="contact-form" novalidate>
-        <div class="form-group">
-          <label for="contact-name">Your name <span aria-hidden="true">*</span></label>
-          <input type="text" id="contact-name" name="name" placeholder="John Smith" required autocomplete="name" />
-        </div>
-        <div class="form-group">
-          <label for="contact-email">Your email address <span aria-hidden="true">*</span></label>
-          <input type="email" id="contact-email" name="email" placeholder="john@example.com" required autocomplete="email" />
-        </div>
-        <div class="form-group">
-          <label for="contact-subject">Subject <span aria-hidden="true">*</span></label>
-          <select id="contact-subject" name="subject" required>
-            <option value="General Inquiry">General Inquiry</option>
-            <option value="Report a Bug">Report a Bug</option>
-            <option value="Privacy Concern">Privacy Concern</option>
-            <option value="Content Correction">Content Correction</option>
-            <option value="Advertising Inquiry">Advertising Inquiry</option>
-            <option value="Other">Other</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="contact-message">Message <span aria-hidden="true">*</span></label>
-          <textarea id="contact-message" name="message" placeholder="Describe your question or issue…" required></textarea>
-        </div>
-        <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
-        <button type="submit" class="form-submit"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Open in email app</button>
-      </form>
-    </div>
-  </div></section>
-</main>
-
-<footer id="site-footer" role="contentinfo">
-  <div class="container">
-    <div class="footer-bottom" style="border-top:0;padding-top:0;">
-      <div class="footer-copy">&copy; 2026 IPGlance — All rights reserved.</div>
-      <div class="footer-legal"><a href="/">Home</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/contact/">Contact</a></div>
-    </div>
-  </div>
-</footer>
-<script src="/assets/site.js" defer></script>
+  </footer>
+  <script src="/assets/site.js"></script>
+  <script src="/assets/app.js"></script>
 </body>
 </html>
