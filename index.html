@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>What Is My IP Address? — Instant IP Lookup, Geolocation &amp; Network Info</title>
   <meta name="description" content="Find your public IP address instantly. View your IPv4, IPv6, ISP, city, country, and approximate location on an interactive map. Free IP lookup tool with detailed network information." />
-  <meta name="keywords" content="what is my ip address, my ip, ip lookup, ip address checker, ipv4, ipv6, geolocation, isp lookup, public ip" />
+  <meta name="keywords" content="what is my ip address, my ip, ip lookup, ip address checker, ipv4, ipv6, geolocation, isp lookup, public ip, ip range classifier" />
   <link rel="canonical" href="https://ipglance.netlify.app/" />
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2328287169001826"
      crossorigin="anonymous"></script>
@@ -259,14 +259,14 @@
       margin-bottom: 12px;
     }
     .section-title { font-size: clamp(1.5rem, 3vw, 2.2rem); color: var(--white); margin-bottom: 10px; }
-    .section-subtitle { color: var(--gray-400); font-size: 1rem; max-width: 540px; }
+    .section-subtitle { color: var(--gray-400); font-size: 1rem; max-width: 620px; }
     .section-header { margin-bottom: 40px; }
     .section-header.center { text-align: center; display: flex; flex-direction: column; align-items: center; }
 
     /* ===========================
-       IP DASHBOARD
+       IP DASHBOARD & INSPECTOR
     =========================== */
-    #tool { background: var(--navy-950); }
+    #tool, #inspector { background: var(--navy-950); }
     .dashboard-card {
       background: linear-gradient(160deg, var(--navy-800) 0%, var(--navy-900) 100%);
       border: 1px solid rgba(255,255,255,0.1);
@@ -303,6 +303,64 @@
     .btn-copy:hover { background: rgba(6,182,212,0.22); }
     .btn-copy.copied { background: rgba(16,185,129,0.15); color: var(--success); border-color: rgba(16,185,129,0.3); }
     .dashboard-body { padding: 28px 32px; }
+
+    /* Inspector Controls */
+    .inspector-bar {
+      display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .inspector-input {
+      flex: 1; min-width: 240px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      color: var(--white);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      transition: border-color var(--transition);
+    }
+    .inspector-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(6,182,212,0.15);
+    }
+    .inspector-input::placeholder { color: var(--gray-500); font-family: 'Inter', sans-serif; font-size: 0.88rem; }
+    .sample-chips {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 22px;
+    }
+    .sample-chip-label { font-size: 0.78rem; color: var(--gray-400); font-weight: 600; }
+    .sample-chip {
+      padding: 5px 11px; border-radius: 99px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--gray-300); font-size: 0.76rem; font-weight: 500;
+      transition: all var(--transition);
+    }
+    .sample-chip:hover {
+      background: rgba(6,182,212,0.12);
+      border-color: rgba(6,182,212,0.35);
+      color: var(--accent-light);
+    }
+    .inspector-result-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+    .inspector-summary-top {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .inspector-normalized {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.05rem; font-weight: 600; color: var(--white);
+    }
+    .inspector-desc {
+      font-size: 0.9rem; color: var(--gray-300); line-height: 1.65; margin-bottom: 16px;
+    }
+    .inspector-meta-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px;
+    }
 
     /* IP Hero Display */
     .ip-display-area {
@@ -364,7 +422,7 @@
       display: flex; align-items: center; gap: 5px;
     }
     .info-item-label i { font-size: 0.8rem; color: var(--blue-400); }
-    .info-item-value { font-size: 0.95rem; font-weight: 600; color: var(--white); }
+    .info-item-value { font-size: 0.95rem; font-weight: 600; color: var(--white); word-break: break-word; }
     .info-item-value.sk { height: 18px; width: 80%; border-radius: 4px; }
 
     /* Error State */
@@ -670,7 +728,7 @@
         "@type": "WebApplication",
         "name": "What Is My IP Address",
         "url": "https://ipglance.netlify.app/",
-        "description": "A free online tool to instantly detect your public IPv4 and IPv6 address, ISP, city, country, timezone, and approximate location on an interactive map.",
+        "description": "A free online tool to instantly detect your public IPv4 and IPv6 address, ISP, city, country, timezone, and approximate location on an interactive map, plus inspect IPv4/IPv6 ranges.",
         "applicationCategory": "UtilityApplication",
         "operatingSystem": "Any",
         "browserRequirements": "Requires JavaScript",
@@ -749,10 +807,10 @@
 
     <nav class="main-nav" aria-label="Main navigation">
       <a href="#tool">Tool</a>
+      <a href="#inspector">IP Inspector</a>
       <a href="#map-section">Map</a>
       <a href="#guide">IP Guide</a>
       <a href="#faq">FAQ</a>
-      <a href="#tools">Network Tools</a>
       <a href="#" class="nav-btn" onclick="openModal('modal-privacy'); return false;">Privacy</a>
       <a href="#" onclick="openModal('modal-contact'); return false;">Contact</a>
     </nav>
@@ -764,6 +822,7 @@
 
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
     <a href="#tool" onclick="closeMobileNav()"><i class="fa-solid fa-magnifying-glass fa-fw"></i> IP Tool</a>
+    <a href="#inspector" onclick="closeMobileNav()"><i class="fa-solid fa-microchip fa-fw"></i> IP Inspector</a>
     <a href="#map-section" onclick="closeMobileNav()"><i class="fa-solid fa-map-location-dot fa-fw"></i> Interactive Map</a>
     <a href="#tools" onclick="closeMobileNav()"><i class="fa-solid fa-toolbox fa-fw"></i> Network Tools</a>
     <a href="#guide" onclick="closeMobileNav()"><i class="fa-solid fa-book-open fa-fw"></i> IP Guide</a>
@@ -791,7 +850,7 @@
 
     <div class="hero-actions">
       <a href="#tool" class="btn-primary"><i class="fa-solid fa-radar" aria-hidden="true"></i> View My IP Details</a>
-      <a href="#guide" class="btn-secondary"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Learn About IPs</a>
+      <a href="#inspector" class="btn-secondary"><i class="fa-solid fa-microchip" aria-hidden="true"></i> Inspect Any IP</a>
     </div>
 
     <div class="hero-stats" aria-label="Site statistics">
@@ -922,6 +981,85 @@
         <div class="privacy-notice" role="note">
           <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
           <p><strong>Privacy notice:</strong> To display your IP information, this page makes client-side requests to third-party IP and geolocation APIs (<code>api.ipify.org</code>, <code>ipapi.co</code>, <code>ipwho.is</code>, and <code>api64.ipify.org</code>). These services necessarily receive your IP address as part of the lookup request. No IP address or personal data is stored on our servers. See our <a href="#" onclick="openModal('modal-privacy'); return false;">Privacy Policy</a> for full details.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===========================
+     INTERACTIVE IP INSPECTOR
+=========================== -->
+<section id="inspector" aria-labelledby="inspector-heading">
+  <div class="container">
+    <div class="dashboard-card">
+      <div class="dashboard-header">
+        <div class="dashboard-title-group">
+          <h2 id="inspector-heading"><i class="fa-solid fa-microchip fa-fw text-accent" aria-hidden="true"></i> IPv4 / IPv6 Validator &amp; Range Classifier</h2>
+          <p>Validate syntax and check whether an address is public, private (RFC 1918 / RFC 4193), CGNAT, loopback, or reserved locally in your browser.</p>
+        </div>
+        <button class="btn-retry" type="button" onclick="useDetectedIPInInspector()">
+          <i class="fa-solid fa-crosshairs" aria-hidden="true"></i> Inspect My IP
+        </button>
+      </div>
+
+      <div class="dashboard-body">
+        <form class="inspector-bar" onsubmit="handleInspectSubmit(event)">
+          <label for="inspector-input" class="sr-only">Enter an IPv4 or IPv6 address</label>
+          <input
+            type="text"
+            id="inspector-input"
+            class="inspector-input"
+            placeholder="Enter an IPv4 (e.g. 192.168.1.1, 100.64.0.1, 8.8.8.8) or IPv6 (e.g. 2001:4860:4860::8888, fd00::1)"
+            aria-label="IPv4 or IPv6 address to inspect"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="submit" class="btn-primary">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Analyze IP
+          </button>
+        </form>
+
+        <div class="sample-chips" role="group" aria-label="Sample IP addresses">
+          <span class="sample-chip-label">Quick examples:</span>
+          <button type="button" class="sample-chip" onclick="inspectPreset('192.168.1.1')">192.168.1.1 (Private LAN)</button>
+          <button type="button" class="sample-chip" onclick="inspectPreset('10.24.0.15')">10.24.0.15 (Private Class A)</button>
+          <button type="button" class="sample-chip" onclick="inspectPreset('100.64.10.5')">100.64.10.5 (CGNAT)</button>
+          <button type="button" class="sample-chip" onclick="inspectPreset('127.0.0.1')">127.0.0.1 (Loopback)</button>
+          <button type="button" class="sample-chip" onclick="inspectPreset('192.0.2.1')">192.0.2.1 (Documentation)</button>
+          <button type="button" class="sample-chip" onclick="inspectPreset('fd12:3456:789a::1')">fd12:3456:789a::1 (IPv6 ULA)</button>
+          <button type="button" class="sample-chip" onclick="inspectPreset('2001:4860:4860::8888')">2001:4860:4860::8888 (IPv6 Public)</button>
+        </div>
+
+        <div class="inspector-result-card" id="inspector-result" aria-live="polite">
+          <div class="inspector-summary-top">
+            <div>
+              <span class="badge badge-info" id="inspector-badge">Ready</span>
+              <span class="inspector-normalized" id="inspector-normalized" style="margin-left:10px;">—</span>
+            </div>
+            <button type="button" class="btn-copy" id="copy-inspector-btn" onclick="copyInspectorSummary()" style="margin-left:0;">
+              <i class="fa-solid fa-copy" aria-hidden="true"></i> Copy Summary
+            </button>
+          </div>
+          <p class="inspector-desc" id="inspector-desc">Enter any IPv4 or IPv6 address above to inspect its validity, routing scope, and RFC block.</p>
+          <div class="inspector-meta-grid">
+            <div class="info-item">
+              <div class="info-item-label"><i class="fa-solid fa-code" aria-hidden="true"></i> Protocol Version</div>
+              <div class="info-item-value" id="insp-version">—</div>
+            </div>
+            <div class="info-item">
+              <div class="info-item-label"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Scope / Category</div>
+              <div class="info-item-value" id="insp-scope">—</div>
+            </div>
+            <div class="info-item">
+              <div class="info-item-label"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> CIDR / RFC Reference</div>
+              <div class="info-item-value" id="insp-cidr">—</div>
+            </div>
+            <div class="info-item">
+              <div class="info-item-label"><i class="fa-solid fa-globe" aria-hidden="true"></i> Public Internet Routable</div>
+              <div class="info-item-value" id="insp-routable">—</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1355,6 +1493,7 @@
         <h4>Quick Links</h4>
         <ul>
           <li><a href="#tool">IP Lookup Tool</a></li>
+          <li><a href="#inspector">IP Inspector</a></li>
           <li><a href="#map-section">Geolocation Map</a></li>
           <li><a href="#tools">Network Tools</a></li>
           <li><a href="#guide">IP Address Guide</a></li>
@@ -1581,6 +1720,7 @@ let leafletMap = null;
 let mapMarker = null;
 let ipData = null;
 let ipv6Data = null;
+let lastInspectorSummary = "";
 
 /* ===================================================
    INIT
@@ -1731,6 +1871,414 @@ function fetchWithTimeout(url, ms) {
   const controller = new AbortController();
   const id = setTimeout(() => controller.abort(), ms);
   return fetch(url, { signal: controller.signal }).finally(() => clearTimeout(id));
+}
+
+/* ===================================================
+   IPv4 / IPv6 VALIDATOR & CLASSIFIER
+=================================================== */
+function parseIPv4(input) {
+  const trimmed = input.trim();
+  const parts = trimmed.split('.');
+  if (parts.length !== 4) return null;
+  const octets = [];
+  for (let i = 0; i < 4; i++) {
+    if (!/^(0|[1-9]\d{0,2})$/.test(parts[i])) return null;
+    const val = Number(parts[i]);
+    if (val < 0 || val > 255) return null;
+    octets.push(val);
+  }
+  const num = (((octets[0] * 256 + octets[1]) * 256 + octets[2]) * 256 + octets[3]) >>> 0;
+  return {
+    octets: octets,
+    num: num,
+    normalized: octets.join('.')
+  };
+}
+
+function ipv4InCidr(num, cidrIp, prefixLen) {
+  const parsed = parseIPv4(cidrIp);
+  if (!parsed) return false;
+  if (prefixLen === 0) return true;
+  const mask = (0xffffffff << (32 - prefixLen)) >>> 0;
+  return ((num & mask) >>> 0) === ((parsed.num & mask) >>> 0);
+}
+
+function parseIPv6(input) {
+  let raw = input.trim().toLowerCase();
+  // Strip zone index if present (e.g., fe80::1%eth0)
+  const zoneIdx = raw.indexOf('%');
+  if (zoneIdx !== -1) raw = raw.slice(0, zoneIdx);
+
+  // Handle embedded IPv4 suffix (e.g., ::ffff:192.0.2.128)
+  let embeddedIPv4 = null;
+  if (raw.includes('.')) {
+    const lastColon = raw.lastIndexOf(':');
+    if (lastColon === -1) return null;
+    const ipv4Part = raw.slice(lastColon + 1);
+    const v4 = parseIPv4(ipv4Part);
+    if (!v4) return null;
+    embeddedIPv4 = v4.normalized;
+    const high16 = ((v4.octets[0] << 8) | v4.octets[1]).toString(16);
+    const low16 = ((v4.octets[2] << 8) | v4.octets[3]).toString(16);
+    raw = raw.slice(0, lastColon + 1) + high16 + ':' + low16;
+  }
+
+  const doubleColonParts = raw.split('::');
+  if (doubleColonParts.length > 2) return null;
+
+  let hextets = [];
+  if (doubleColonParts.length === 2) {
+    const left = doubleColonParts[0] ? doubleColonParts[0].split(':') : [];
+    const right = doubleColonParts[1] ? doubleColonParts[1].split(':') : [];
+    if (left.some(p => !/^[0-9a-f]{1,4}$/.test(p)) || right.some(p => !/^[0-9a-f]{1,4}$/.test(p))) {
+      return null;
+    }
+    const missing = 8 - (left.length + right.length);
+    if (missing < 1) return null;
+    hextets = left.concat(new Array(missing).fill('0')).concat(right);
+  } else {
+    hextets = raw.split(':');
+    if (hextets.length !== 8 || hextets.some(p => !/^[0-9a-f]{1,4}$/.test(p))) {
+      return null;
+    }
+  }
+
+  const words = hextets.map(h => parseInt(h, 16));
+  const bytes = new Uint8Array(16);
+  for (let i = 0; i < 8; i++) {
+    bytes[i * 2] = (words[i] >> 8) & 0xff;
+    bytes[i * 2 + 1] = words[i] & 0xff;
+  }
+
+  return {
+    words: words,
+    bytes: bytes,
+    embeddedIPv4: embeddedIPv4,
+    normalized: compressIPv6(words)
+  };
+}
+
+function compressIPv6(words) {
+  // Find longest run of zeros (length >= 2)
+  let bestStart = -1;
+  let bestLen = 0;
+  let curStart = -1;
+  let curLen = 0;
+
+  for (let i = 0; i < 8; i++) {
+    if (words[i] === 0) {
+      if (curStart === -1) curStart = i;
+      curLen++;
+      if (curLen > bestLen) {
+        bestStart = curStart;
+        bestLen = curLen;
+      }
+    } else {
+      curStart = -1;
+      curLen = 0;
+    }
+  }
+
+  if (bestLen < 2) {
+    return words.map(w => w.toString(16)).join(':');
+  }
+
+  const left = words.slice(0, bestStart).map(w => w.toString(16)).join(':');
+  const right = words.slice(bestStart + bestLen).map(w => w.toString(16)).join(':');
+  return (left ? left : '') + '::' + (right ? right : '');
+}
+
+function classifyIP(rawInput) {
+  const value = (rawInput || '').trim();
+  if (!value) {
+    return {
+      valid: false,
+      badgeType: 'info',
+      badgeHtml: '<i class="fa-solid fa-circle-info" aria-hidden="true"></i> Empty Input',
+      normalized: '—',
+      description: 'Enter an IPv4 address (such as 192.168.1.1) or an IPv6 address (such as 2001:4860:4860::8888) to analyze its range.',
+      version: '—',
+      scope: '—',
+      cidr: '—',
+      routable: '—'
+    };
+  }
+
+  const v4 = parseIPv4(value);
+  if (v4) {
+    const n = v4.num;
+    if (ipv4InCidr(n, '0.0.0.0', 8)) {
+      return {
+        valid: true, badgeType: 'warning',
+        badgeHtml: '<i class="fa-solid fa-ban" aria-hidden="true"></i> Special / Reserved',
+        normalized: v4.normalized, version: 'IPv4 (32-bit)',
+        scope: 'Current Network / Unspecified', cidr: '0.0.0.0/8 (RFC 1122)', routable: 'No (Non-routable)',
+        description: 'Addresses in 0.0.0.0/8 refer to the current local network or unspecified source address and are not routable on the public internet.'
+      };
+    }
+    if (ipv4InCidr(n, '10.0.0.0', 8)) {
+      return {
+        valid: true, badgeType: 'info',
+        badgeHtml: '<i class="fa-solid fa-house-laptop" aria-hidden="true"></i> Private IP',
+        normalized: v4.normalized, version: 'IPv4 (32-bit)',
+        scope: 'Private Network (LAN)', cidr: '10.0.0.0/8 (RFC 1918)', routable: 'No (Private)',
+        description: 'Part of the RFC 1918 private address space used inside local, enterprise, or VPN networks and translated via NAT before reaching the internet.'
+      };
+    }
+    if (ipv4InCidr(n, '100.64.0.0', 10)) {
+      return {
+        valid: true, badgeType: 'warning',
+        badgeHtml: '<i class="fa-solid fa-network-wired" aria-hidden="true"></i> CGNAT Shared',
+        normalized: v4.normalized, version: 'IPv4 (32-bit)',
+        scope: 'Carrier-Grade NAT Space', cidr: '100.64.0.0/10 (RFC 6598)', routable: 'No (ISP Shared)',
+        description: 'Allocated for Carrier-Grade NAT (CGNAT) deployments between ISPs and customer routers; not globally routable on the public internet.'
+      };
+    }
+    if (ipv4InCidr(n, '127.0.0.0', 8)) {
+      return {
+        valid: true, badgeType: 'info',
+        badgeHtml: '<i class="fa-solid fa-rotate" aria-hidden="true"></i> Loopback',
+        normalized: v4.normalized, version: 'IPv4 (32-bit)',
+        scope: 'Local Host Loopback', cidr: '127.0.0.0/8 (RFC 1122)', routable: 'No (Localhost)',
+        description: 'Loopback addresses (most commonly 127.0.0.1) route traffic back to the local device itself for testing and local services.'
+      };
+    }
+    if (ipv4InCidr(n, '169.254.0.0', 16)) {
+      return {
+        valid: true, badgeType: 'warning',
+        badgeHtml: '<i class="fa-solid fa-link-slash" aria-hidden="true"></i> Link-Local',
+        normalized: v4.normalized, version: 'IPv4 (32-bit)',
+        scope: 'Link-Local / APIPA', cidr: '169.254.0.0/16 (RFC 3927)', routable: 'No (Local Link)',
+        description: 'Link-local addresses are automatically assigned on a single local link when DHCP is unavailable and are not routed across subnets.'
+      };
+    }
+    if (ipv4InCidr(n, '172.16.0.0', 12)) {
+      return {
+        valid: true, badgeType: 'info',
+        badgeHtml: '<i class="fa-solid fa-house-laptop" aria-hidden="true"></i> Private IP',
+        normalized: v4.normalized, version: 'IPv4 (32-bit)',
+        scope: 'Private Network (LAN)', cidr: '172.16.0.0/12 (RFC 1918)', routable: 'No (Private)',
+        description: 'Covers 172.16.0.0 through 172.31.255.255 under RFC 1918 for private internal networks, containers, and local subnets.'
+      };
+    }
+    if (ipv4InCidr(n, '192.0.0.0', 24) || ipv4InCidr(n, '192.0.2.0', 24) || ipv4InCidr(n, '198.51.100.0', 24) || ipv4InCidr(n, '203.0.113.0', 24)) {
+      return {
+        valid: true, badgeType: 'warning',
+        badgeHtml: '<i class="fa-solid fa-book" aria-hidden="true"></i> Reserved / Doc',
+        normalized: v4.normalized, version: 'IPv4 (32-bit)',
+        scope: 'Protocol / Documentation', cidr: 'IETF Reserved / TEST-NET', routable: 'No (Reserved)',
+        description: 'Reserved by IETF for protocol assignments or documentation and examples (such as TEST-NET-1/2/3 in RFC 5737) rather than live public hosts.'
+      };
+    }
+    if (ipv4InCidr(n, '192.168.0.0', 16)) {
+      return {
+        valid: true, badgeType: 'info',
+        badgeHtml: '<i class="fa-solid fa-house-laptop" aria-hidden="true"></i> Private IP',
+        normalized: v4.normalized, version: 'IPv4 (32-bit)',
+        scope: 'Private Network (Home / Office)', cidr: '192.168.0.0/16 (RFC 1918)', routable: 'No (Private)',
+        description: 'The standard RFC 1918 home and small-office private IP range used behind a NAT router.'
+      };
+    }
+    if (ipv4InCidr(n, '198.18.0.0', 15)) {
+      return {
+        valid: true, badgeType: 'warning',
+        badgeHtml: '<i class="fa-solid fa-flask" aria-hidden="true"></i> Benchmark Reserved',
+        normalized: v4.normalized, version: 'IPv4 (32-bit)',
+        scope: 'Network Benchmark Testing', cidr: '198.18.0.0/15 (RFC 2544)', routable: 'No (Benchmark)',
+        description: 'Reserved under RFC 2544 for benchmarking network interconnect devices and traffic generators.'
+      };
+    }
+    if (ipv4InCidr(n, '224.0.0.0', 4)) {
+      return {
+        valid: true, badgeType: 'warning',
+        badgeHtml: '<i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i> Multicast',
+        normalized: v4.normalized, version: 'IPv4 (32-bit)',
+        scope: 'IPv4 Multicast Group', cidr: '224.0.0.0/4 (RFC 5771)', routable: 'Multicast Only',
+        description: 'Multicast addresses deliver packets simultaneously to a group of interested receivers rather than a single unicast host.'
+      };
+    }
+    if (ipv4InCidr(n, '240.0.0.0', 4)) {
+      return {
+        valid: true, badgeType: 'warning',
+        badgeHtml: '<i class="fa-solid fa-shield" aria-hidden="true"></i> Reserved / Broadcast',
+        normalized: v4.normalized, version: 'IPv4 (32-bit)',
+        scope: 'Future Use / Limited Broadcast', cidr: '240.0.0.0/4 (RFC 1112)', routable: 'No (Reserved)',
+        description: 'Includes 255.255.255.255 (limited broadcast) and 240.0.0.0–255.255.255.254 reserved for future IETF use.'
+      };
+    }
+
+    return {
+      valid: true, badgeType: 'success',
+      badgeHtml: '<i class="fa-solid fa-globe" aria-hidden="true"></i> Public Unicast IP',
+      normalized: v4.normalized, version: 'IPv4 (32-bit)',
+      scope: 'Global Public Unicast', cidr: 'Public IPv4 Space', routable: 'Yes (Public Internet)',
+      description: 'This is a globally routable public IPv4 unicast address that can be reached across the public internet (subject to firewalls, NAT, or ISP policies).'
+    };
+  }
+
+  const v6 = parseIPv6(value);
+  if (v6) {
+    const b = v6.bytes;
+    const isUnspecified = b.every(byte => byte === 0);
+    if (isUnspecified) {
+      return {
+        valid: true, badgeType: 'warning',
+        badgeHtml: '<i class="fa-solid fa-ban" aria-hidden="true"></i> Unspecified Address',
+        normalized: v6.normalized, version: 'IPv6 (128-bit)',
+        scope: 'Unspecified (::)', cidr: '::/128 (RFC 4291)', routable: 'No (Unspecified)',
+        description: 'The unspecified IPv6 address (::) indicates the absence of an address and is used as a source before a host acquires an address.'
+      };
+    }
+
+    const isLoopback = b.slice(0, 15).every(byte => byte === 0) && b[15] === 1;
+    if (isLoopback) {
+      return {
+        valid: true, badgeType: 'info',
+        badgeHtml: '<i class="fa-solid fa-rotate" aria-hidden="true"></i> IPv6 Loopback',
+        normalized: v6.normalized, version: 'IPv6 (128-bit)',
+        scope: 'Local Host Loopback', cidr: '::1/128 (RFC 4291)', routable: 'No (Localhost)',
+        description: 'The IPv6 loopback address (::1) sends traffic back to the local host, equivalent to 127.0.0.1 in IPv4.'
+      };
+    }
+
+    // IPv4-mapped IPv6 ::ffff:0:0/96
+    const isV4Mapped = b.slice(0, 10).every(byte => byte === 0) && b[10] === 0xff && b[11] === 0xff;
+    if (isV4Mapped) {
+      const mappedStr = [b[12], b[13], b[14], b[15]].join('.');
+      return {
+        valid: true, badgeType: 'info',
+        badgeHtml: '<i class="fa-solid fa-code-merge" aria-hidden="true"></i> IPv4-Mapped IPv6',
+        normalized: v6.normalized + ' (IPv4: ' + mappedStr + ')', version: 'IPv6 (128-bit)',
+        scope: 'IPv4-Mapped Transition', cidr: '::ffff:0:0/96 (RFC 4291)', routable: 'Depends on Mapped IPv4',
+        description: 'Represents an IPv4 address (' + mappedStr + ') inside a 128-bit IPv6 socket or dual-stack transition context.'
+      };
+    }
+
+    // Unique Local Address fc00::/7
+    if ((b[0] & 0xfe) === 0xfc) {
+      return {
+        valid: true, badgeType: 'info',
+        badgeHtml: '<i class="fa-solid fa-house-laptop" aria-hidden="true"></i> Private IPv6 (ULA)',
+        normalized: v6.normalized, version: 'IPv6 (128-bit)',
+        scope: 'Unique Local Address (Private)', cidr: 'fc00::/7 (RFC 4193)', routable: 'No (Local / Private)',
+        description: 'Unique Local Addresses (fc00::/7, commonly fd00::/8) are the IPv6 equivalent of private IPv4 addresses for local or site-private networks.'
+      };
+    }
+
+    // Link-local fe80::/10
+    if (b[0] === 0xfe && (b[1] & 0xc0) === 0x80) {
+      return {
+        valid: true, badgeType: 'warning',
+        badgeHtml: '<i class="fa-solid fa-link-slash" aria-hidden="true"></i> Link-Local IPv6',
+        normalized: v6.normalized, version: 'IPv6 (128-bit)',
+        scope: 'Link-Local Only', cidr: 'fe80::/10 (RFC 4291)', routable: 'No (Local Link)',
+        description: 'Link-local IPv6 addresses are valid only on the local network segment/link and are never routed beyond it.'
+      };
+    }
+
+    // Multicast ff00::/8
+    if (b[0] === 0xff) {
+      return {
+        valid: true, badgeType: 'warning',
+        badgeHtml: '<i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i> Multicast IPv6',
+        normalized: v6.normalized, version: 'IPv6 (128-bit)',
+        scope: 'IPv6 Multicast Group', cidr: 'ff00::/8 (RFC 4291)', routable: 'Multicast Only',
+        description: 'IPv6 multicast addresses are used for group communications and neighbor/router discovery rather than single unicast endpoints.'
+      };
+    }
+
+    // Documentation 2001:db8::/32
+    if (b[0] === 0x20 && b[1] === 0x01 && b[2] === 0x0d && b[3] === 0xb8) {
+      return {
+        valid: true, badgeType: 'warning',
+        badgeHtml: '<i class="fa-solid fa-book" aria-hidden="true"></i> Documentation Reserved',
+        normalized: v6.normalized, version: 'IPv6 (128-bit)',
+        scope: 'Documentation / Examples', cidr: '2001:db8::/32 (RFC 3849)', routable: 'No (Reserved)',
+        description: 'Reserved under RFC 3849 strictly for documentation, examples, and tutorials — not assigned to live public hosts.'
+      };
+    }
+
+    // Global Unicast 2000::/3
+    if ((b[0] & 0xe0) === 0x20) {
+      return {
+        valid: true, badgeType: 'success',
+        badgeHtml: '<i class="fa-solid fa-globe" aria-hidden="true"></i> Public Global Unicast',
+        normalized: v6.normalized, version: 'IPv6 (128-bit)',
+        scope: 'Global Unicast (Public IPv6)', cidr: '2000::/3 (RFC 4291)', routable: 'Yes (Public Internet)',
+        description: 'This is a globally routable IPv6 unicast address intended for end-to-end communication on the public internet.'
+      };
+    }
+
+    return {
+      valid: true, badgeType: 'warning',
+      badgeHtml: '<i class="fa-solid fa-shield" aria-hidden="true"></i> Reserved IPv6 Block',
+      normalized: v6.normalized, version: 'IPv6 (128-bit)',
+      scope: 'Reserved / Special IPv6', cidr: 'Non-2000::/3 Block', routable: 'No (Reserved)',
+      description: 'Valid IPv6 syntax outside the standard 2000::/3 global unicast range; typically reserved for special protocols or transition mechanisms.'
+    };
+  }
+
+  return {
+    valid: false,
+    badgeType: 'error',
+    badgeHtml: '<i class="fa-solid fa-circle-xmark" aria-hidden="true"></i> Invalid IP Format',
+    normalized: value,
+    description: 'The entered value is not a valid IPv4 (four 0–255 octets) or IPv6 address. Check for typos, extra spaces, or invalid characters.',
+    version: 'Invalid',
+    scope: 'N/A',
+    cidr: 'N/A',
+    routable: 'No'
+  };
+}
+
+function renderInspectorResult(rawInput) {
+  const res = classifyIP(rawInput);
+  setStatus('inspector-badge', res.badgeType, res.badgeHtml);
+  document.getElementById('inspector-normalized').textContent = res.normalized;
+  document.getElementById('inspector-desc').textContent = res.description;
+  document.getElementById('insp-version').textContent = res.version;
+  document.getElementById('insp-scope').textContent = res.scope;
+  document.getElementById('insp-cidr').textContent = res.cidr;
+  document.getElementById('insp-routable').textContent = res.routable;
+
+  lastInspectorSummary = [
+    'Address: ' + res.normalized,
+    'Version: ' + res.version,
+    'Scope: ' + res.scope,
+    'CIDR/RFC: ' + res.cidr,
+    'Public Routable: ' + res.routable
+  ].join(' | ');
+}
+
+function handleInspectSubmit(e) {
+  e.preventDefault();
+  const val = document.getElementById('inspector-input').value;
+  renderInspectorResult(val);
+}
+
+function inspectPreset(ipStr) {
+  const input = document.getElementById('inspector-input');
+  input.value = ipStr;
+  renderInspectorResult(ipStr);
+}
+
+function useDetectedIPInInspector() {
+  const detected = (ipData && ipData.ip) || ipv6Data || '192.168.1.1';
+  inspectPreset(detected);
+}
+
+function copyInspectorSummary() {
+  const btn = document.getElementById('copy-inspector-btn');
+  if (!lastInspectorSummary) return;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(lastInspectorSummary).then(function () {
+      showCopied(btn);
+    }).catch(function () {
+      fallbackCopy(lastInspectorSummary, btn);
+    });
+  } else {
+    fallbackCopy(lastInspectorSummary, btn);
+  }
 }
 
 /* ===================================================
